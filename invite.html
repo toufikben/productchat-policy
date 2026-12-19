@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProductChat Studio invitation</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 620px; margin: 0 auto; padding: 32px 20px; font: 16px/1.6 system-ui, sans-serif; }
+    h1 { line-height: 1.2; }
+    code { font-size: 30px; letter-spacing: 6px; font-weight: 700; padding: 14px 18px;
+           border: 1px solid rgba(128,128,128,.5); border-radius: 12px; display: inline-block; }
+    .muted { opacity: .75; font-size: 14px; }
+    ol { padding-left: 22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You were invited to ProductChat Studio</h1>
+    <p class="muted">On-device AI for product photos. You get bonus credits when you enter the invite code below.</p>
+    <p>Your invite code:</p>
+    <p><code id="code">&mdash;</code></p>
+    <ol>
+      <li>Install ProductChat Studio from Google Play.</li>
+      <li>Open <strong>Settings &rsaquo; Referral</strong>.</li>
+      <li>Type the code above and confirm.</li>
+    </ol>
+    <p class="muted" id="hint"></p>
+    <p><a id="store" href="https://play.google.com/store/apps/details?id=com.productchat.aiphotostudio">Open in Google Play</a></p>
+    <p><a href="./">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="licenses.html">Model Licenses</a></p>
+  </main>
+  <script>
+    var code = new URLSearchParams(location.search).get('code');
+    if (code) {
+      code = code.toUpperCase().replace(/[^A-Z2-9]/g, '').slice(0, 8);
+    }
+    if (code && code.length === 8) {
+      document.getElementById('code').textContent = code;
+    } else {
+      document.getElementById('code').textContent = 'no code';
+      document.getElementById('hint').textContent =
+        'This invitation link is missing its code. Ask the person who invited you to resend it from the app.';
+    }
+  </script>
+</body>
+</html>
